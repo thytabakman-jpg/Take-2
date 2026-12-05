@@ -8,144 +8,11 @@ Current native-recovery merge: PR #148 / 53b28a36d9998e4fe76f49b231695216fe419bd
 
 ## 1 Governing identity
 
-For protected job J and basis K:
-
-```
-FullMath_(J,K)(GOAL)
-=
-<N_GOAL,W_GOAL,G_GOAL,P_GOAL,L_GOAL>
-```
-
-This package specializes the current
-`architecture/FULL_TOOL_MATHEMATICAL_IDENTITY_CONTRACT_002_2026-09-26.md`.
-
-GOAL is a governing-goal recovery operator. It does not manufacture goal
-candidates from arbitrary prose and it does not authorize object mutation.
+Standalone tool knowledge relocated to the [Goal specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Goal%20Specification.md). Exact historical content is retained at [the original Take-2 revision](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md). The historical runtime and wrapper context remains here.
 
 ## 2 Native semantics N_GOAL
 
-```
-N_GOAL
-=
-<Type_GOAL,Dom_GOAL,Cod_GOAL,State_GOAL,Graph_GOAL,Adm_GOAL,Obs_GOAL>
-```
-
-### Type
-
-```
-Type_GOAL = GoverningGoalRecovery
-```
-
-### Domain
-
-A candidate carries:
-
-```
-c
-=
-<CandidateID,G,Constraints,Evidence,Grounded,AuthorityTyped,DeterminateEnough>
-```
-
-with:
-
-```
-G=<X,T,I,Sigma>
-```
-
-Protected constraints remain outside the four-coordinate goal object.
-
-### Codomain
-
-```
-Cod_GOAL
-=
-GoalRecoveryResult
-```
-
-with terminal semantic status in:
-
-```
-{CLOSED_RELATIVE, OPEN, CONFLICT}
-```
-
-### State
-
-The native core is deterministic and has no hidden mutable state:
-
-```
-State_GOAL = supplied candidate tuple
-```
-
-Cross-run/controller state is owned by the configured wrapper/controller, not by
-`runtime/goal.py`.
-
-### Admission
-
-```
-Admissible_GOAL(c)
-iff
-CandidateID(c) != empty
-and Evidence(c) != empty
-and Grounded(c)
-and AuthorityTyped(c)
-and DeterminateEnough(c)
-and X(c),T(c),I(c),Sigma(c) are nonempty.
-```
-
-This is the executable specialization of the recovered Goal-Math predicate:
-
-```
-Goal(E)
-=
-ND{g : Grounded(g,E) and AuthorityTyped(g) and DeterminateEnough_J(g)}
-```
-
-No scalar ranking is introduced by the runtime.
-
-### Native transition graph
-
-Let `A` be the admitted candidate set after exact candidate-ID conflict checks.
-
-```
-|A| = 0
-=> OPEN(NO_ADMISSIBLE_GOVERNING_GOAL)
-```
-
-Group admitted candidates by exact `G=<X,T,I,Sigma>`.
-
-```
-|Goals(A)| = 1
-=> CLOSED_RELATIVE(active_goal)
-```
-
-```
-|Goals(A)| > 1
-=> OPEN(PLURAL_GOVERNING_GOALS)
-```
-
-Reusing one `CandidateID` for materially different candidate semantics gives:
-
-```
-CONFLICT(GOAL_CANDIDATE_ID_CONFLICT)
-```
-
-Multiple evidence-bearing candidates may support one goal. Their constraint sets
-and evidence remain separately observable rather than being silently collapsed.
-
-### Observables
-
-```
-Obs_GOAL
-=
-<status,
- active_goal,
- active_candidate_ids,
- constraint_sets,
- admitted_candidate_ids,
- rejected_candidate_ids,
- blocker,
- evidence>
-```
+Standalone tool knowledge relocated to the [Goal specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Goal%20Specification.md). Exact historical content is retained at [the original Take-2 revision](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md). The historical runtime and wrapper context remains here.
 
 ## 3 Wrapper/execution identity W_GOAL
 
@@ -230,40 +97,7 @@ identities.
 
 ## 5 Protected behavior identity P_GOAL
 
-Tool-specific protected behaviors:
-
-```
-P_GOAL_specific =
-{
- GOAL_EVIDENCE_GROUNDED_ADMISSION,
- GOAL_CONSTRAINT_SEPARATION,
- GOAL_OBJECT_X_T_I_SIGMA,
- GOAL_PLURALITY_FAIL_OPEN,
- GOAL_FULL_TOOL_IDENTITY
-}
-```
-
-Common configured protections are inherited from the canonical tool manifest:
-wrapper, closure, reentry, OPEN preservation, PTI, HF002 recurrence, and the full
-configured invocation profile.
-
-Protected result distinctions include:
-
-```
-goal != protected_constraints
-```
-
-```
-plural_admissible_goals != one_selected_goal
-```
-
-```
-missing_grounding != rejection_as_false
-```
-
-```
-native_program_recovered != arbitrary_prose_candidate_generation_recovered
-```
+Standalone tool knowledge relocated to the [Goal specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Goal%20Specification.md). Exact historical content is retained at [the original Take-2 revision](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md). The historical runtime and wrapper context remains here.
 
 ## 6 Lineage/currentness/reality identity L_GOAL
 
@@ -338,19 +172,7 @@ required_environment = {goal_candidates}
 
 ## 8 Portability and external boundary
 
-Repository-native program recovery is closed relative to the supplied-candidate
-interface.
-
-The following stronger claims remain OPEN:
-
-- automatic generation of adequate goal candidates from arbitrary unstructured prose;
-- global completeness of all possible candidate-goal generators;
-- universal interception by an unrelated ChatGPT host;
-- global proof that Q20 is the unique minimal goal-question formalization;
-- universal termination when candidate generation is externally recursive.
-
-These OPEN coordinates do not change the native GOAL admission law. They prevent
-promotion to a stronger universal-autonomy or host-integration claim.
+Standalone tool knowledge relocated to the [Goal specification](https://github.com/thytabakman-jpg/Personal-Tools/blob/main/Documentation/Tool%20Specifications/Goal%20Specification.md). Exact historical content is retained at [the original Take-2 revision](https://github.com/thytabakman-jpg/Take-2/blob/fb129e431f7f94bcf028ab606c9d1d88673af0b6/dump/full-system-sources/Take-5/architecture/GOAL_FULL_TOOL_MATH_001_2026-09-27.md). The historical runtime and wrapper context remains here.
 
 ## 9 Specification-before-transformation receipt
 
