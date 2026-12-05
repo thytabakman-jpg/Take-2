@@ -1,0 +1,91 @@
+name: Remove verified retired branch names
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: verified-retired-branch-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main' && github.repository == 'thytabakman-jpg/Take-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Preserve history and atomically remove only reviewed refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cd "$work"
+          gh auth setup-git --hostname github.com
+          git init --quiet
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          cat > expected <<'EXPECTED'
+          6bf22015483ac45a4c684d6722b1680911a4fadc refs/heads/bootstrap/kernel-v0
+          c7b1d6ac71e5c975032336ce9341e2772bc20ce6 refs/heads/consolidate-verified-reaserch-copies
+          f98f032b3ab9f0531bc7d7743291e8dff194767b refs/heads/experiment/operator-math-legacy-take2
+          6ffa4cfe22f5849e1f81ef850318d22fe78e82f2 refs/heads/experiment/rebt-isought-001
+          ef8d4db1bd65bf21c48d669d515d5d653d946718 refs/heads/experiment/003-compositional-core
+          74b66440e2142c9fb4ebb7226a9ec6d843a83e89 refs/heads/experiment/004-modifier-router-math
+          91250443822581cc53af156d23b81e04a1cd5cf3 refs/heads/experiment/005-update-transition-math
+          2e2f97f720daf7f384627b09e5873f9a068aecc8 refs/heads/experiment/006-state-math
+          9446f7e8feb6fa08ddbfbde7c93d217c2247669b refs/heads/fix/repository-search-fallback
+          8b6e4669b76d5a6600542436c113494ad9ec1f96 refs/heads/fix/repository-search-refresh
+          b1e1989697f33e52cc007584d7eec852565f05eb refs/heads/icc-c65-runtime-repair-20260924
+          a3a6c9f468e6006378fb906296f2a106b85b8c13 refs/heads/icc-dump-reorganizer
+          2be3aba924198d3082352aef563b4941ec81c5a8 refs/heads/icc-education-recovery-dump
+          ae35280b67151a927b497d6917c45cba8f66c648 refs/heads/icc-final-education-recovery-accounting
+          7a838f9f189782eb19b3b9ef2ba31d3ede5dc4d5 refs/heads/icc-markdown-semantic-intake
+          fa445ee94b4592297e7f8db2c962fe185c9f4d05 refs/heads/icc-take5-sukkos-recovery
+          a921ad9c07163361aa2e015e64a2039ea80e3d2a refs/heads/import/canonical-authority-complete-20260929
+          b25747d5397fece8efbfc2e946f7ebefb80c445e refs/heads/improvecore/final-consolidation-20260930
+          7392c768360135df1d16b0d3bc1f07f3aab85ccd refs/heads/improvecore/full-corpus-placement-audit-20260926
+          8bac5592fe646ae376aaaa072a7f6b77ea4c626f refs/heads/improvecore/orphan-accounting-110
+          a8cf5bd53fe4e854cb247c5aa44606d28b011e5c refs/heads/pin-retired-experiment-restores
+          0b05aacb7a037e4659aa02232b18def8c8b4c15c refs/heads/recovery/canonical-tools-full-20260929
+          822db8fe7389b3f0c3237024a1b80477ea115fc7 refs/heads/remove-verified-legacy-duplicates
+          34a8788f70bc7e60708d66398de8f78e80108bc1 refs/heads/repair/historical-archive-symlink-guard-20261014
+          34a8788f70bc7e60708d66398de8f78e80108bc1 refs/heads/repair/take2-checkout-pin-currentness-20261016
+          34a8788f70bc7e60708d66398de8f78e80108bc1 refs/heads/repair/take2-readme-authority-20261014
+          34a8788f70bc7e60708d66398de8f78e80108bc1 refs/heads/repair/unique-destination-preservation-20261014
+          b12bd945d0101e8fa2e91411ce6d4ff7b9b6e7c0 refs/heads/retire-duplicate-booklet-model
+          d9fd4b801923e50d2467410b6b98b80451b1052b refs/heads/workstream/canonical-authority-draft-20260929
+          EXPECTED
+          sort -o expected expected
+          git ls-remote --heads origin | awk '$2 != "refs/heads/main" {print $1, $2}' | sort > actual
+          if [ ! -s actual ]; then
+            test "$(git ls-remote --heads origin | awk '{print $2}')" = refs/heads/main
+            echo "Already complete: only main remains." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          diff -u expected actual
+          git fetch --quiet --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          git merge-base --is-ancestor 2d6bf438beb916cd997d1ebae07dc1d4e88c6259 refs/remotes/origin/main
+          test "$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq 'length' | awk '{n+=$1} END {print n+0}')" = 0
+          leases=()
+          deletes=()
+          while read -r sha ref; do
+            name="${ref#refs/heads/}"
+            git merge-base --is-ancestor "$sha" refs/remotes/origin/main
+            test "$(git rev-parse "refs/remotes/origin/$name")" = "$sha"
+            # Detect local live links or explicit configuration using an old ref.
+            if git grep -n -F -e "/tree/$name" -e "/blob/$name" -e "$ref" -e "ref: $name" -e "branch: $name" refs/remotes/origin/main -- . ':(exclude).github/workflows/verified-branch-cleanup.yml'; then
+              echo "Blocked: current main refers to $name" >&2
+              exit 1
+            else
+              code=$?
+              test "$code" = 1
+            fi
+            leases+=("--force-with-lease=$ref:$sha")
+            deletes+=(":$ref")
+          done < expected
+          git ls-remote --heads origin | awk '$2 != "refs/heads/main" {print $1, $2}' | sort > actual
+          diff -u expected actual
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse refs/remotes/origin/main)"
+          git push --atomic "${leases[@]}" origin "${deletes[@]}"
+          test "$(git ls-remote --heads origin | awk '{print $2}')" = refs/heads/main
+          echo "SUCCESS: 29 reviewed original branch tips are reachable in main; only main remains." >> "$GITHUB_STEP_SUMMARY"
