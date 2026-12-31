@@ -31,7 +31,7 @@ python tools/dump_reorganize.py PATH_TO_DUMP
 It recursively inventories the corpus, hashes and classifies files, creates a stable
 organized copy, deduplicates identical bytes, prevents destructive filename collisions,
 keeps uncertain material explicit as OPEN, verifies every copied byte, and emits a
-machine-readable provenance receipt. See `DUMP_INTERFACE.md`.
+machine-readable provenance receipt. See [DUMP_INTERFACE.md](DUMP_INTERFACE.md).
 
 The source corpus is never deleted or rewritten by this runner.
 
