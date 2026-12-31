@@ -60,6 +60,8 @@ These are distinct responsibilities. Retain their existing paths; the reports do
 
 Reaserch hosts the [education recovery collection](https://github.com/thytabakman-jpg/Reaserch/tree/main/System-Wide%20Experiments/System%20Recovery%20and%20Successor%20Studies/Take-2%20Education%20Recovery) and [PD records](https://github.com/thytabakman-jpg/Reaserch/tree/main/System-Wide%20Experiments/Kernel%20and%20Controller%20Experiments/Take-2/pd). The Take-2 kernel check and recovery tests read their original inputs from this repository's pinned Git history. Use a full Git checkout to run them.
 
+**Directory scope:** The synchronized directory below is a deliberately limited public-facing index, not a complete inventory of repositories or proof of access. For cross-project ownership and task routing, consult the [portfolio routing map](https://github.com/thytabakman-jpg/Research-System/blob/main/portfolio-operations/README.md#repository-routing) and verify access to each destination. Do not add private repository names, paths or metadata to this public README. The managed directory block is maintained by its registry; edit the registry, not the generated entries.
+
 <!-- REPOSITORY-DIRECTORY:START -->
 ## Repository directory
 
