@@ -59,3 +59,21 @@ These are distinct responsibilities. Retain their existing paths; the reports do
 ## Retained historical inputs
 
 Reaserch hosts the [education recovery collection](https://github.com/thytabakman-jpg/Reaserch/tree/main/System-Wide%20Experiments/System%20Recovery%20and%20Successor%20Studies/Take-2%20Education%20Recovery) and [PD records](https://github.com/thytabakman-jpg/Reaserch/tree/main/System-Wide%20Experiments/Kernel%20and%20Controller%20Experiments/Take-2/pd). The Take-2 kernel check and recovery tests read their original inputs from this repository's pinned Git history. Use a full Git checkout to run them.
+
+<!-- REPOSITORY-DIRECTORY:START -->
+## Repository directory
+
+This directory is synchronized from a private registry. Follow each repository's own instructions for its authoritative source and release process.
+
+| Repository | Purpose |
+|---|---|
+| [`AI-Conversation-Exporter`](https://github.com/thytabakman-jpg/AI-Conversation-Exporter) | Conversation export utilities |
+| [`Local-File-Renamer`](https://github.com/thytabakman-jpg/Local-File-Renamer) | Local file renaming |
+| [`PaperForge`](https://github.com/thytabakman-jpg/PaperForge) | Document tooling |
+| [`Personal-Tools`](https://github.com/thytabakman-jpg/Personal-Tools) | Drawing Library and personal tools |
+| [`Take-2`](https://github.com/thytabakman-jpg/Take-2) | Earlier Take generation |
+| [`Take-3`](https://github.com/thytabakman-jpg/Take-3) | Earlier Take generation |
+| [`Take-4`](https://github.com/thytabakman-jpg/Take-4) | Earlier Take generation |
+| [`Take-5`](https://github.com/thytabakman-jpg/Take-5) | Working ICC controller |
+
+<!-- REPOSITORY-DIRECTORY:END -->
